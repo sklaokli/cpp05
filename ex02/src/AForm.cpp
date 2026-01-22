@@ -74,7 +74,9 @@ AForm&	AForm::operator=( const AForm& other ) {
 }
 
 void	AForm::beSigned( const Bureaucrat& bureaucrat ) {
-	if ( bureaucrat.getGrade() > _gradeToSign )  {
+	if ( _isSigned ) {
+		throw FormAlreadySignedException();
+	} else if ( bureaucrat.getGrade() > _gradeToSign )  {
 		throw GradeTooLowException();
 	}
 	_isSigned = true;
